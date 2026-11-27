@@ -20,7 +20,7 @@ else:
     namespace_kwargs = {"packages": find_namespace_packages(include=["imio.*"])}
 
 
-version = "1.3.0.dev0"
+version = "1.3.0"
 
 setup(
     name="imio.pyutils",
