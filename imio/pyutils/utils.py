@@ -26,6 +26,8 @@ import uuid
 
 # Initialize shortuuid (default alphabet)
 s_uuid = shortuuid.ShortUUID()
+# shortuuid 1.0 (Python 3) reversed the digits order of 0.x (Python 2): keep the 0.x order
+SHORTUUID_REVERSED = int(shortuuid.__version__.split(".")[0]) >= 1
 
 
 def add_key_if_value(dic, key, value, strict=False):
@@ -354,7 +356,7 @@ def shortuid_decode_id(short_id, separator="-"):
         clean_id = clean_id.replace(separator, "")
 
     try:
-        u = s_uuid.decode(clean_id)
+        u = s_uuid.decode(SHORTUUID_REVERSED and clean_id[::-1] or clean_id)
         return u.hex
     except Exception:
         return None
@@ -373,6 +375,8 @@ def shortuid_encode_id(uid, separator="-", block_size=5):
 
     u = uuid.UUID(str(uid).strip())
     short_id = s_uuid.encode(u)
+    if SHORTUUID_REVERSED:
+        short_id = short_id[::-1]
 
     if separator and block_size > 0:
         chunks = [short_id[i:i + block_size] for i in range(0, len(short_id), block_size)]

@@ -4,7 +4,9 @@ Changelog
 1.3.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- `shortuid_encode_id` and `shortuid_decode_id` give the same short ids with shortuuid 1.x (Python 3)
+  as with shortuuid 0.x (Python 2), 1.x reversed the digits order.
+  [chris-adam]
 
 
 1.3.0 (2026-11-27)

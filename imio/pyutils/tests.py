@@ -198,6 +198,8 @@ class TestUtils(unittest.TestCase):
         # Test with valid encoded ID
         test_uuid = "f40682caafc045b4b81973bd82ea9ab6"
         encoded = shortuid_encode_id(test_uuid)
+        # same short id with shortuuid 0.x (Python 2) and 1.x (Python 3)
+        self.assertEqual(encoded, "Rzgwy-9BVG9-viEts-5GBkn-Rm")
         decoded = shortuid_decode_id(encoded)
         self.assertEqual(decoded, test_uuid)
 
